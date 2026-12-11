@@ -1,0 +1,11 @@
+DOG=$1
+
+STATE=$(aws ec2 describe-instances \
+    --filters "Name=tag:Name,Values=$DOG" \
+    --query "Reservations[*].Instances[*].[State.Name]" \
+    --output text
+)
+[ -z $STATE ] && echo >&2 "dog [$DOG] has no state"
+[ -z $STATE ] && exit 1
+echo $STATE
+

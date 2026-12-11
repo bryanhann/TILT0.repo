@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+. init.sh
+launch4df $1 $2
+pem.ssh4duf   $1 $3 $4
+pem.ssh4du    $1 $3

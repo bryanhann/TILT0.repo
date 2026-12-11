@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+. init.sh
+DOG=$1
+[[ "$DOG" == *"keep"*      ]] && echo >&2 keeper
+[[ "$DOG" == *"keep"*      ]] && exit 1
+[ ! "${DOG:0:3}" == "tmp"   ] && echo >&2 nontemp
+[ ! "${DOG:0:3}" == "tmp"   ] && exit 1
+exit 0

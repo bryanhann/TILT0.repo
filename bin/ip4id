@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+[ -z $1 ] && exit 3
+__ID=$1
+__IP=$(aws ec2 describe-instances \
+	--query "Reservations[*].Instances[*].{PublicIp:PublicIpAddress}" \
+	--instance-ids $__ID \
+	--output text)
+
+case $__IP. in
+    .|None.)
+        echo >&2 "ip is [$__IP] for [$__ID]"
+        exit 1
+        ;;
+    *)
+        echo $__IP
+        exit 0
+        ;;
+esac
+

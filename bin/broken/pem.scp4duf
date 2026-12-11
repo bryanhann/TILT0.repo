@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+. init.sh
+
+DOG=$1
+USER=$(_user $2)
+FILE=$(_bless $3)
+shift 3
+PEM=$(_pem)
+TARGET=$(target4du $DOG $USER)
+OPT="-o StrictHostKeyChecking=accept-new"
+[ ! -f $FILE ] && echo >&2 "missing file:[$FILE]"
+[ ! -f $FILE ] && exit 2
+echo "}}}" scp $OPT -i $PEM $FILE $TARGET:~/wwwww
+           scp $OPT -i $PEM $FILE $TARGET:~/wwwww
+

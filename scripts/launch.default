@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+###########################################################################
+#   Install uv
+###########################################################################
+
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+###########################################################################
+#   Install gh
+###########################################################################
+
+dnf install -y 'dnf-command(config-manager)'
+dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo
+dnf install -y gh
+
+###########################################################################
+#   Enable PasswordAuthentication in sshd_config and any drop-in overrides
+###########################################################################
+
+sudo sed \
+    -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' \
+    /etc/ssh/sshd_config \
+    2> /dev/null
+
+sudo sed \
+    -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' \
+    /etc/ssh/sshd_config.d/*.conf \
+    2> /dev/null
+
+sudo systemctl restart sshd
+
+###########################################################################
+#   Add bozo user
+###########################################################################
+
+NAME=bozo
+PASS=z665bozo
+sudo useradd $NAME
+echo "$NAME:$PASS" | sudo chpasswd
+

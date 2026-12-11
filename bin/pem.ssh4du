@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+. init.sh
+
+DOG=$1
+USER=$(_user $2)
+shift
+shift
+echo DOG: $DOG
+echo USER: $USER
+echo REST: $*
+TARGET=$(target4du $DOG $USER) || exit 2
+PEM=$(_pem)
+
+OPT="-o StrictHostKeyChecking=accept-new"
+echo "}}}" ssh $OPT -i $PEM $TARGET  "$@"
+           ssh $OPT -i $PEM $TARGET  "$@"

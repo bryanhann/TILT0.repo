@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+for dog in $(dogs); do
+    stop4d $dog
+done

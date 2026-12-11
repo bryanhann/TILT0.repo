@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+id=$(id4d $1) || exit 1
+aws ec2 stop-instances --instance-ids $id
+

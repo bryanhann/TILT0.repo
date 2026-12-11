@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+. init.sh
+
+DOG=$1
+USER=$(_user $2)
+FILE=$(_bless $3) || exit 1
+shift
+shift
+shift
+
+TARGET=$(target4du $DOG $USER) || exit 1
+PEM=$(_pem)
+OPT="-o StrictHostKeyChecking=accept-new"
+
+while true; do
+     echo "}}}" ssh $OPT -i $PEM $TARGET 'bash -s' .LT. $FILE
+           ssh $OPT -i $PEM $TARGET 'bash -s' < $FILE && break
+done

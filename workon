@@ -1,0 +1,14 @@
+cd $(dirname $0)
+url=https://thedirtycove.s3.us-east-1.amazonaws.com
+[ ! -d ./VAULT ] && {
+    echo ok
+    curl -f $url/VAULT.zip -o $PWD/VAULT.zip
+    unzip -P z665cove VAULT.zip
+}
+
+export PATH=$PWD/bin:$PATH
+export SCRIPTS=$PWD/scripts
+export PEMS=$VAULT/PEMS
+
+bash --rcfile $PWD/VAULT/activate.sh
+echo work done

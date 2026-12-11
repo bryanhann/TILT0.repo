@@ -1,0 +1,10 @@
+__NAME=$1
+
+id=$(aws ec2 describe-instances \
+  --filters "Name=tag:Name,Values=${__NAME}" \
+  --query "Reservations[*].Instances[*].InstanceId" \
+  --output text)
+[ -z $id ] && echo "no id for [$__NAME]" >&2
+[ -z $id ] && exit 1
+echo $id
+
